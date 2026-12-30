@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="HMX Studio — Official App Store for HmxTube and upcoming Android and desktop apps by HMX. 100% safe, private, and ad-free.">
+  <title>HMX Studio — Official App Store</title>
+  <link rel="icon" href="./assets/hmx-tube.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./catalog.js" defer></script>
+  <script src="./scene3d.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="svg-defs">
+    <defs>
+      <symbol id="hmx-wordmark" viewBox="0 0 133 36">
+        <g transform="matrix(1 0 -.225 1 8 0)">
+          <path fill="#F5F5F7" d="M0 0h10v13.6h16V0h10v36H26V22.4H10V36H0zm41 0h12l10.3 18.2L73.7 0h11.7v36H75.3V15.7l-9.9 16.7h-4.2L51 15.7V36H41z"/>
+          <path fill="#E12639" d="M88.2 0H101l7 10.6L115.8 0h12L114 17.6 127.7 36h-12.6l-7.6-11.1-8 11.1H87.2l14.3-18.4z"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Global Apple-Style Store Navigation -->
+  <header class="topbar" id="topbar">
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html" aria-label="HMX Studio home">
+        <svg class="brand-mark" aria-hidden="true"><use href="#hmx-wordmark"/></svg>
+        <span class="brand-studio">Studio</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#store">Apps</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">Support</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="header-search" role="search">
+          <span class="ico ico-xs" data-ico="search" aria-hidden="true"></span>
+          <input type="search" id="header-search-input" class="header-search-input" placeholder="Search apps" aria-label="Search HMX Studio apps" autocomplete="off">
+          <div class="header-search-results" id="header-search-results" hidden></div>
+        </div>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="ico" data-ico="menu" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu-inner">
+        <a href="#store">Apps</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">Support</a>
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-pill btn-pill-glass" data-open="apps">Search apps</button>
+          <button type="button" class="btn-pill btn-pill-primary" data-open="download">Download</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Apple-Style Horizontal Studio App Ribbon -->
+  <div class="studio-dock" aria-label="HMX Studio app switcher">
+    <div class="container studio-dock-inner" id="studio-dock"></div>
+  </div>
+
+  <main id="main">
+    <!-- ACT I: Apple Keynote Full-Bleed Architectural Hero + 3-Phone 3D Showcase -->
+    <section class="keynote-hero" id="overview" aria-labelledby="hero-title">
+      <div class="keynote-backdrop" aria-hidden="true">
+        <img src="./assets/studio-backdrop.webp" alt="" class="keynote-arch-img">
+        <canvas id="hero-canvas" class="hero-canvas"></canvas>
+        <div class="keynote-vignette"></div>
+      </div>
+
+      <div class="container keynote-inner">
+        <div class="keynote-header">
+          <div class="keynote-ident">
+            <img id="hero-icon" src="./assets/hmx-tube.png" width="32" height="32" alt="">
+            <span id="hero-app-name">HmxTube</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span id="hero-meta" class="mono-meta">v1.0</span>
+            <span class="dot-sep" aria-hidden="true"></span>
+            <span class="safe-inline">
+              <span class="ico ico-xs" data-ico="shield" aria-hidden="true"></span>
+              <span>100% Safe & Ad-Free</span>
+            </span>
+          </div>
+
+          <h1 id="hero-title" class="keynote-title">Watch without interruptions.</h1>
+          <p id="hero-pitch" class="keynote-pitch"></p>
+
+          <div class="keynote-ctas">
+            <button type="button" class="btn-pill btn-pill-primary" data-open="download" aria-haspopup="dialog">
+              <span class="ico" data-ico="download" aria-hidden="true"></span>
+              <span id="hero-primary-label">Download</span>
+            </button>
+            <a href="#store" class="btn-pill btn-pill-glass">
+              <span class="ico" data-ico="grid" aria-hidden="true"></span>
+              <span>Explore HMX Studio Store</span>
+            </a>
+          </div>
+
+          <div class="keynote-specs" id="hero-platforms" aria-label="Supported platforms"></div>
+        </div>
+
+        <!-- Showstopping 3-Phone 3D Keynote Hardware Stage -->
+        <div class="trio-stage" id="hero-stage">
+          <!-- Left angled 3D phone (Shorts) -->
+          <button type="button" class="trio-side trio-left" data-hero-clip="1" aria-label="Preview scrolling Shorts">
+            <div class="phone-frame phone-side">
+              <div class="phone-screen">
+                <div class="phone-camera" aria-hidden="true"></div>
+                <img src="./assets/shorts.webp" alt="HmxTube Android scrolling Shorts" class="phone-media">
+              </div>
+            </div>
+            <span class="trio-label">Shorts</span>
+          </button>
+
+          <!-- Center interactive 3D flagship phone -->
+          <div class="phone-rig" id="hero-phone-rig">
+            <div class="phone-frame phone-hero">
+              <div class="phone-sheen" id="hero-phone-sheen" aria-hidden="true"></div>
+              <span class="phone-btn phone-vol-up" aria-hidden="true"></span>
+              <span class="phone-btn phone-vol-down" aria-hidden="true"></span>
+              <span class="phone-btn phone-power" aria-hidden="true"></span>
+              <div class="phone-screen" id="hero-phone-screen">
+                <div class="phone-camera" aria-hidden="true"></div>
+                <img id="hero-poster" class="phone-media" src="./assets/feed.webp" alt="HmxTube Android app screen">
+                <video id="hero-video" class="phone-media" muted loop playsinline preload="auto" aria-hidden="true"></video>
+                <button type="button" class="media-toggle" id="hero-play-toggle" aria-label="Pause preview clip" aria-pressed="false">
+                  <span class="ico" data-ico="pause" aria-hidden="true"></span>
+                </button>
+                <div class="tally-bar" aria-hidden="true"><span id="hero-tally-fill"></span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right angled 3D phone (Online Mini Player) -->
+          <button type="button" class="trio-side trio-right" data-hero-clip="2" aria-label="Preview online Mini Player">
+            <div class="phone-frame phone-side">
+              <div class="phone-screen">
+                <div class="phone-camera" aria-hidden="true"></div>
+                <img src="./assets/mini.webp" alt="HmxTube Android online floating mini player" class="phone-media">
+              </div>
+            </div>
+            <span class="trio-label">Mini player</span>
+          </button>
+        </div>
+
+        <!-- Centered Glass Mode Switcher -->
+        <div class="keynote-dock">
+          <div class="segmented-bar" id="hero-clip-tabs" role="tablist" aria-label="Switch live Android preview"></div>
+          <p class="dock-caption" id="hero-clip-caption"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: HMX Studio Official App Store -->
+    <section class="section" id="store" aria-labelledby="store-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2 id="store-heading" class="display-h2">HMX Studio Store</h2>
+            <p class="section-lead">Official releases directly from HMX — safe, ad-free, and built for Android and desktop.</p>
+          </div>
+          <div class="store-controls">
+            <div class="segmented-bar segmented-sm" id="eco-filters" role="tablist" aria-label="Filter store by category"></div>
+            <button type="button" class="btn-pill btn-pill-glass btn-pill-sm" data-open="apps" aria-haspopup="dialog">
+              <span class="ico" data-ico="search" aria-hidden="true"></span>
+              <span>Search Store</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="store-grid" id="ecosystem-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACT III: Sculpted Apple Bento Feature Showcase -->
+    <section class="section section-surface" id="features" aria-labelledby="cap-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="cap-heading" class="display-h2">Designed for pure Android focus.</h2>
+          <p class="section-lead">Every interaction tuned for speed — zero mid-roll ads, instant timestamp resume, online mini player, live downloads, and clean creator follows.</p>
+        </div>
+
+        <div class="cap-bento" id="cap-bento"></div>
+      </div>
+    </section>
+
+    <!-- ACT IV: Interactive Android Walkthrough (Live Clips) -->
+    <section class="section" id="walkthrough" aria-labelledby="walk-heading">
+      <div class="container">
+        <div class="section-header">
+          <h2 id="walk-heading" class="display-h2">See every gesture in motion.</h2>
+          <p class="section-lead">Select any workflow to inspect the upscaled live screen recording directly inside the device.</p>
+        </div>
+
+        <div class="walk-grid">
+          <div class="walk-list" id="walk-list" role="tablist" aria-orientation="vertical"></div>
+          <div class="walk-stage">
+            <div class="phone-frame phone-walk">
+              <div class="phone-screen" id="walk-phone-screen">
+                <div class="phone-camera" aria-hidden="true"></div>
+                <img id="walk-img" class="phone-media" src="./assets/feed.webp" alt="">
+                <video id="walk-video" class="phone-media" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <div class="tally-bar" aria-hidden="true"><span class="tally-full"></span></div>
+              </div>
+            </div>
+            <div class="walk-meta">
+              <p id="walk-caption"></p>
+              <button type="button" class="btn-icon-label" id="walk-expand-btn">
+                <span class="ico" data-ico="expand" aria-hidden="true"></span>
+                <span>Inspect full size</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: High-Resolution Android Screen Gallery -->
+    <section class="section section-surface" id="screens" aria-labelledby="screens-heading">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2 id="screens-heading" class="display-h2">High-resolution Android screens.</h2>
+            <p class="section-lead">Every core screen enhanced to Retina clarity. Click any frame to inspect full size or watch its live clip.</p>
+          </div>
+          <div class="rail-controls">
+            <button type="button" class="icon-btn" id="rail-prev" aria-label="Scroll screenshots left">
+              <span class="ico" data-ico="chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="icon-btn" id="rail-next" aria-label="Scroll screenshots right">
+              <span class="ico" data-ico="chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="screen-rail" id="screen-rail" tabindex="0" aria-label="HmxTube Android screenshots"></div>
+        <div class="rail-scrubber" aria-hidden="true"><span id="rail-scrubber-bar"></span></div>
+      </div>
+    </section>
+
+    <!-- ACT VI: 100% Safe & Private Showcase (3D Titanium Shield Vault) -->
+    <section class="section privacy-section" id="privacy" aria-labelledby="privacy-heading">
+      <div class="container">
+        <div class="privacy-hero-grid">
+          <div class="privacy-vault-stage">
+            <div class="vault-halo" aria-hidden="true"></div>
+            <img id="privacy-vault-img" src="./assets/security-vault.webp" alt="HMX Studio precision titanium privacy shield" class="vault-render">
+            <div class="vault-cert-pill">
+              <span class="ico" data-ico="shield" aria-hidden="true"></span>
+              <span>HMX Studio Verified · 100% Safe & Private</span>
+            </div>
+          </div>
+
+          <div class="privacy-copy">
+            <span class="section-tag" id="privacy-badge">100% Safe & Private</span>
+            <h2 id="privacy-heading" class="display-h2">Built safe from the first line of code.</h2>
+            <p class="section-lead" id="privacy-summary"></p>
+            <dl class="privacy-list" id="privacy-points"></dl>
+            <div class="privacy-actions">
+              <button type="button" class="btn-pill btn-pill-glass btn-pill-sm" id="privacy-shot-btn">
+                <span class="ico" data-ico="expand" aria-hidden="true"></span>
+                <span>Verify Android Settings screen</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VII: Straightforward FAQ -->
+    <section class="section section-surface" id="faq" aria-labelledby="faq-heading">
+      <div class="container faq-grid">
+        <div class="faq-intro">
+          <h2 id="faq-heading" class="display-h2">Questions, answered clearly.</h2>
+          <p class="section-lead">Everything you need to know about HMX Studio safety, Android installation, offline downloads, and future apps.</p>
+        </div>
+        <div class="faq-list" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ACT VIII: Final Flagship Download Panel -->
+    <section class="section" id="download" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-panel">
+          <div class="cta-brand">
+            <img id="cta-icon" src="./assets/hmx-tube.png" width="64" height="64" alt="">
+            <div>
+              <h2 id="cta-heading">Get HmxTube</h2>
+              <p id="cta-release" class="mono-meta"></p>
+            </div>
+          </div>
+          <div class="cta-actions" id="cta-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <a class="brand" href="./index.html" aria-label="HMX Studio home">
+          <svg class="brand-mark" aria-hidden="true"><use href="#hmx-wordmark"/></svg>
+          <span class="brand-studio">Studio</span>
+        </a>
+        <p class="footer-note" id="footer-note"></p>
+      </div>
+      <div class="footer-links">
+        <a class="foot-link" href="#store">Apps</a>
+        <a class="foot-link" href="#features">Features</a>
+        <a class="foot-link" href="#privacy">Privacy</a>
+        <a class="foot-link" href="#faq">Support</a>
+        <button type="button" class="foot-link" id="motion-toggle" aria-pressed="false">Pause motion</button>
+      </div>
+      <span class="footer-copy">© HMX Studio</span>
+    </div>
+  </footer>
+
+  <!-- Unified Accessible Dialog (Downloads, Store Catalog Search, Retina Lightbox) -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-shell">
+      <div class="modal-head">
+        <h3 id="modal-title"></h3>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close dialog">
+          <span class="ico" data-ico="close" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-banner">Enable JavaScript to explore HMX Studio interactive previews, Retina screenshots, and download options.</div>
+  </noscript>
+</body>
+</html>
