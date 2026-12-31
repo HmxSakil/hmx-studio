@@ -22,24 +22,24 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "3.0",
-      build: "10199",
+      version: "4.0",
+      build: "10200",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V3's zero-freeze hot-switching Shorts engine, viral engagement gate, kids-spam filter, real-time cross-device Gmail sync, floating mini player, and offline downloads.",
+        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V4's personalized Home & Shorts AI engine, 54-topic taste tuner, strict zero-Shorts Home feed, infinite search, zero-repeat watched/liked Shorts protection, 1-tap in-app OTA updater, and real-time cross-device Gmail sync.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "V3 · Recommended",
+          badge: "V4 · Recommended",
           format: "APK",
           size: "11.5 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v3.0/HmxTube-v3.0-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.0/HmxTube-v4.0-Android.apk",
           notes:
-            "Version 3.0 (Build 10199) for Android 7.0+. Zero-freeze Shorts playback via instant movie_player.loadVideoById() hot-switching + anti-pause guard, kids-cartoon spam filter, clean titles, 1K+ likes / 200+ comments viral gate, true infinite scroll, zero repeating channels, and real-time cross-device Gmail sync. Installs cleanly over V1 & V2.",
+            "Version 4.0 (Build 10200) for Android 7.0+. Personalized Home & Shorts AI (learns from searches, real watch time, likes & follows; instant keyword-level Not Interested), 97% viral + 3% hyper-relevant quality Shorts quota, 10-skip 54-topic Taste Calibration Poll (first 100 Reels with 50-Reel cooldown), zero-repeat watched/liked Shorts filter, strict zero-Shorts Home feed, infinite search results, and 1-tap in-app OTA auto-installer with floating update banner & Android notifications.",
         },
         {
           id: "windows",
