@@ -23,7 +23,7 @@ window.HMX_CATALOG = {
       featured: true,
       icon: "./assets/hmx-tube.png",
       version: "2.0",
-      build: "10195",
+      build: "10196",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
@@ -39,7 +39,7 @@ window.HMX_CATALOG = {
           requirement: "Android 7.0 or newer",
           url: "https://github.com/HmxSakil/hmx-studio/releases/download/v2.0/HmxTube-v2.0-Android.apk",
           notes:
-            "Version 2.0 (Build 10195) for Android 7.0+. Viral-first zero-repeat Shorts with top-right AI feedback menu (Not Interested / Don't Recommend Channel), smarter Home taste, and real-time cross-device Gmail sync. Installs cleanly over V1.",
+            "Version 2.0 (Build 10196) for Android 7.0+. Strict viral Shorts gate (1K+ likes or 200+ comments), YouTube-style native Shorts chaining, zero-repeat feed, top-right AI feedback menu (Not Interested / Don't Recommend Channel), smarter Home taste, and real-time cross-device Gmail sync. Installs cleanly over V1.",
         },
         {
           id: "windows",
