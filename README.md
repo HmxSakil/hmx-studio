@@ -26,9 +26,16 @@
 
 ---
 
-## Featured Release — HmxTube v2.0
+## Featured Release — HmxTube v2.0 (Build 10192)
 
-Familiar dark video experience — completely **ad-free**, fast, and privacy-first:
+Familiar dark video experience — completely **ad-free**, fast, and privacy-first.
+
+### What's New & Fixed in v2.0
+- **Viral-First & Fast-Adapting Shorts Algorithm:** Filters out low-engagement Shorts (`<25K` views / 5–6 likes) 99% of the time (allowing at most 1-in-100 high-taste indie gem), prioritizes popular viral Shorts, and adapts live mid-session from your Shorts watch history, likes, skips, and followed creators.
+- **Personalized Home Feed:** Fuses Videos watch history, Shorts watch history, Likes, Searches, and Followed creators into a unified taste engine so 75–80% of Home discovery reflects your real preferences instead of generic anonymous feeds.
+- **Real-Time Cross-Device Gmail Sync:** Syncs Watch History, Liked Videos, Shorts History, Liked Shorts, Following, Watch Later, Searches, and taste signals across every Android device using the same Gmail account—triggering on sign-in, app resume, and live updates with automatic conflict recovery.
+- **Same Signing Certificate:** Installs cleanly right over v1.0 without uninstalling or losing local data.
+- **Lightning-Fast Website Optimization:** Compressed all Retina screenshots by **90.6%** (`2.87 MB → 270 KB`), deferred off-screen MP4 loading with viewport observers & Save-Data support, and added immutable Cloudflare edge caching (`_headers`).
 
 | Feature | Details |
 | :--- | :--- |

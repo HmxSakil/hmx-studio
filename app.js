@@ -44,6 +44,12 @@
     return "";
   }
 
+  function isConstrainedNetwork() {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (!conn) return false;
+    return Boolean(conn.saveData) || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
+  }
+
   const state = {
     app: resolveApp(),
     heroIndex: 0,
@@ -53,7 +59,10 @@
     launcherCategory: "All",
     launcherQuery: "",
     motionPaused: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-    heroPaused: false,
+    heroPaused: isConstrainedNetwork(),
+    heroVideoArmed: false,
+    heroInView: true,
+    walkInView: false,
   };
 
   function resolveApp() {
@@ -248,7 +257,12 @@
     els.heroTallyFill.style.width = pct + "%";
     els.heroTallyFill.style.transform = "translateX(" + state.heroIndex * 100 + "%)";
 
-    const play = Boolean(item.clip) && !state.heroPaused && !state.motionPaused;
+    const play =
+      Boolean(item.clip) &&
+      state.heroVideoArmed &&
+      state.heroInView &&
+      !state.heroPaused &&
+      !state.motionPaused;
     setMedia(els.heroPoster, els.heroVideo, item.poster, item.clip, item.alt, play);
     updateHeroPlayButton();
   }
@@ -429,7 +443,8 @@
       btn.setAttribute("aria-selected", idx === state.walkIndex ? "true" : "false");
     });
 
-    setMedia(els.walkImg, els.walkVideo, item.image, item.clip, item.alt, !state.motionPaused);
+    const playWalk = Boolean(item.clip) && state.walkInView && !state.motionPaused && !isConstrainedNetwork();
+    setMedia(els.walkImg, els.walkVideo, item.image, item.clip, item.alt, playWalk);
     els.walkCaption.textContent = item.title;
 
     const matchIdx = state.app.gallery.findIndex((g) => g.image === item.image);
@@ -881,6 +896,7 @@
   });
 
   els.heroPlayToggle.addEventListener("click", () => {
+    state.heroVideoArmed = true;
     state.heroPaused = !state.heroPaused;
     selectHeroClip(state.heroIndex);
   });
@@ -978,6 +994,62 @@
     });
   }
 
+  /* Defer heavy MP4 playback until after first paint & only while visible in viewport */
+  function initLazyVideos() {
+    const armHero = () => {
+      if (state.heroVideoArmed) return;
+      state.heroVideoArmed = true;
+      if (state.heroInView && !state.heroPaused && !state.motionPaused) {
+        selectHeroClip(state.heroIndex);
+      }
+    };
+    const scheduleArm = () => {
+      if ("requestIdleCallback" in window) {
+        window.requestIdleCallback(armHero, { timeout: 900 });
+      } else {
+        setTimeout(armHero, 450);
+      }
+    };
+    if (document.readyState === "complete") scheduleArm();
+    else window.addEventListener("load", scheduleArm, { once: true });
+
+    if ("IntersectionObserver" in window) {
+      const heroSec = document.getElementById("overview");
+      if (heroSec) {
+        new IntersectionObserver(
+          (entries) => {
+            const visible = entries.some((e) => e.isIntersecting);
+            state.heroInView = visible;
+            if (!visible) {
+              els.heroVideo.pause();
+            } else if (state.heroVideoArmed && !state.heroPaused && !state.motionPaused) {
+              if (!els.heroVideo.getAttribute("src")) selectHeroClip(state.heroIndex);
+              else els.heroVideo.play().catch(() => {});
+            }
+          },
+          { threshold: 0.1 }
+        ).observe(heroSec);
+      }
+
+      const walkSec = document.getElementById("walkthrough");
+      if (walkSec) {
+        new IntersectionObserver(
+          (entries) => {
+            const visible = entries.some((e) => e.isIntersecting);
+            if (visible === state.walkInView) return;
+            state.walkInView = visible;
+            if (!visible) {
+              els.walkVideo.pause();
+            } else if (!state.motionPaused && !isConstrainedNetwork()) {
+              selectWalk(state.walkIndex);
+            }
+          },
+          { rootMargin: "160px 0px", threshold: 0.05 }
+        ).observe(walkSec);
+      }
+    }
+  }
+
   /* Init */
   hydrateIcons(document);
   renderDock();
@@ -990,6 +1062,7 @@
   renderFaq();
   renderCta();
   applyMotionState();
+  initLazyVideos();
   initPhone3D();
   initMotionPolish();
   initHeaderSearch();

@@ -23,6 +23,9 @@
   <meta name="twitter:image" content="https://hmx-studio.pages.dev/assets/og-card.png">
   <title>HMX Studio — Official App Store</title>
   <link rel="icon" href="./assets/hmx-tube.png">
+  <link rel="preload" href="./assets/feed.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="preload" href="./assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="application/ld+json">
   {
@@ -117,7 +120,7 @@
     <!-- ACT I: Apple Keynote Full-Bleed Architectural Hero + 3-Phone 3D Showcase -->
     <section class="keynote-hero" id="overview" aria-labelledby="hero-title">
       <div class="keynote-backdrop" aria-hidden="true">
-        <img src="./assets/studio-backdrop.webp" alt="" class="keynote-arch-img">
+        <img src="./assets/studio-backdrop.webp" alt="" class="keynote-arch-img" decoding="async" fetchpriority="low">
         <canvas id="hero-canvas" class="hero-canvas"></canvas>
         <div class="keynote-vignette"></div>
       </div>
@@ -128,7 +131,7 @@
             <img id="hero-icon" src="./assets/hmx-tube.png" width="32" height="32" alt="">
             <span id="hero-app-name">HmxTube</span>
             <span class="dot-sep" aria-hidden="true"></span>
-            <span id="hero-meta" class="mono-meta">v1.0</span>
+            <span id="hero-meta" class="mono-meta">v2.0</span>
             <span class="dot-sep" aria-hidden="true"></span>
             <span class="safe-inline">
               <span class="ico ico-xs" data-ico="shield" aria-hidden="true"></span>
@@ -160,7 +163,7 @@
             <div class="phone-frame phone-side">
               <div class="phone-screen">
                 <div class="phone-camera" aria-hidden="true"></div>
-                <img src="./assets/shorts.webp" alt="HmxTube Android scrolling Shorts" class="phone-media">
+                <img src="./assets/shorts.webp" alt="HmxTube Android scrolling Shorts" class="phone-media" loading="lazy" decoding="async">
               </div>
             </div>
             <span class="trio-label">Shorts</span>
@@ -175,8 +178,8 @@
               <span class="phone-btn phone-power" aria-hidden="true"></span>
               <div class="phone-screen" id="hero-phone-screen">
                 <div class="phone-camera" aria-hidden="true"></div>
-                <img id="hero-poster" class="phone-media" src="./assets/feed.webp" alt="HmxTube Android app screen">
-                <video id="hero-video" class="phone-media" muted loop playsinline preload="auto" aria-hidden="true"></video>
+                <img id="hero-poster" class="phone-media" src="./assets/feed.webp" alt="HmxTube Android app screen" fetchpriority="high" decoding="async">
+                <video id="hero-video" class="phone-media" muted loop playsinline preload="none" aria-hidden="true"></video>
                 <button type="button" class="media-toggle" id="hero-play-toggle" aria-label="Pause preview clip" aria-pressed="false">
                   <span class="ico" data-ico="pause" aria-hidden="true"></span>
                 </button>
@@ -190,7 +193,7 @@
             <div class="phone-frame phone-side">
               <div class="phone-screen">
                 <div class="phone-camera" aria-hidden="true"></div>
-                <img src="./assets/mini.webp" alt="HmxTube Android online floating mini player" class="phone-media">
+                <img src="./assets/mini.webp" alt="HmxTube Android online floating mini player" class="phone-media" loading="lazy" decoding="async">
               </div>
             </div>
             <span class="trio-label">Mini player</span>
@@ -252,8 +255,8 @@
             <div class="phone-frame phone-walk">
               <div class="phone-screen" id="walk-phone-screen">
                 <div class="phone-camera" aria-hidden="true"></div>
-                <img id="walk-img" class="phone-media" src="./assets/feed.webp" alt="">
-                <video id="walk-video" class="phone-media" muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                <img id="walk-img" class="phone-media" src="./assets/feed.webp" alt="" loading="lazy" decoding="async">
+                <video id="walk-video" class="phone-media" muted loop playsinline preload="none" aria-hidden="true"></video>
                 <div class="tally-bar" aria-hidden="true"><span class="tally-full"></span></div>
               </div>
             </div>
@@ -298,7 +301,7 @@
         <div class="privacy-hero-grid">
           <div class="privacy-vault-stage">
             <div class="vault-halo" aria-hidden="true"></div>
-            <img id="privacy-vault-img" src="./assets/security-vault.webp" alt="HMX Studio precision titanium privacy shield" class="vault-render">
+            <img id="privacy-vault-img" src="./assets/security-vault.webp" alt="HMX Studio precision titanium privacy shield" class="vault-render" loading="lazy" decoding="async">
             <div class="vault-cert-pill">
               <span class="ico" data-ico="shield" aria-hidden="true"></span>
               <span>HMX Studio Verified · 100% Safe & Private</span>
@@ -337,7 +340,7 @@
       <div class="container">
         <div class="cta-panel">
           <div class="cta-brand">
-            <img id="cta-icon" src="./assets/hmx-tube.png" width="64" height="64" alt="">
+            <img id="cta-icon" src="./assets/hmx-tube.png" width="64" height="64" alt="" loading="lazy" decoding="async">
             <div>
               <h2 id="cta-heading">Get HmxTube</h2>
               <p id="cta-release" class="mono-meta"></p>

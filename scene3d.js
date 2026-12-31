@@ -13,6 +13,7 @@
   let dpr = 1;
   let rafId = 0;
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let inView = true;
   let pointerX = 0;
   let pointerY = 0;
   let targetX = 0;
@@ -47,7 +48,8 @@
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isMobile = window.innerWidth < 800;
+    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
     canvas.width = Math.floor(width * dpr);
@@ -58,7 +60,7 @@
 
   function drawRibbon(yBase, amp, freq, phase, alpha, lineWidth, isAccent) {
     ctx.beginPath();
-    const steps = 64;
+    const steps = width < 700 ? 32 : 56;
     const parallaxY = pointerY * 26 * (isAccent ? 1 : 0.6);
     const parallaxX = pointerX * 34;
 
@@ -157,19 +159,30 @@
 
     drawParticles(dt);
 
-    if (!paused && !document.hidden) {
+    if (!paused && inView && !document.hidden) {
       rafId = requestAnimationFrame(drawFrame);
     }
   }
 
   function start() {
-    if (paused || document.hidden) {
+    if (paused || !inView || document.hidden) {
       drawFrame(performance.now());
       return;
     }
     cancelAnimationFrame(rafId);
     lastTs = 0;
     rafId = requestAnimationFrame(drawFrame);
+  }
+
+  if ("IntersectionObserver" in window && canvas.parentElement) {
+    new IntersectionObserver(
+      (entries) => {
+        inView = entries.some((e) => e.isIntersecting);
+        if (!inView) cancelAnimationFrame(rafId);
+        else start();
+      },
+      { threshold: 0.02 }
+    ).observe(canvas.parentElement);
   }
 
   window.addEventListener(
