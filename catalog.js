@@ -22,24 +22,24 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "2.0",
-      build: "10198",
+      version: "3.0",
+      build: "10199",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — now with HmxTube V2's viral-first Shorts & taste recommendation engine, real-time cross-device Gmail sync, floating mini player, and offline downloads.",
+        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V3's zero-freeze hot-switching Shorts engine, viral engagement gate, kids-spam filter, real-time cross-device Gmail sync, floating mini player, and offline downloads.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "V2 · Recommended",
+          badge: "V3 · Recommended",
           format: "APK",
           size: "11.5 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v2.0/HmxTube-v2.0-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v3.0/HmxTube-v3.0-Android.apk",
           notes:
-            "Version 2.0 (Build 10198) for Android 7.0+. Zero-freeze Shorts playback via instant movie_player.loadVideoById() hot-switching + anti-pause guard, kids-cartoon spam filter, clean titles, 1K+ likes / 200+ comments viral gate, true infinite scroll, zero repeating channels, and real-time cross-device Gmail sync.",
+            "Version 3.0 (Build 10199) for Android 7.0+. Zero-freeze Shorts playback via instant movie_player.loadVideoById() hot-switching + anti-pause guard, kids-cartoon spam filter, clean titles, 1K+ likes / 200+ comments viral gate, true infinite scroll, zero repeating channels, and real-time cross-device Gmail sync. Installs cleanly over V1 & V2.",
         },
         {
           id: "windows",
