@@ -22,24 +22,24 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "1.0",
-      build: "10191",
+      version: "2.0",
+      build: "10192",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — with zero mid-roll breaks, scrolling Shorts, online floating mini player, live offline downloads, and verified privacy defaults.",
+        "An independent, ad-free YouTube client crafted for Android — now with HmxTube V2's viral-first Shorts & taste recommendation engine, real-time cross-device Gmail sync, floating mini player, and offline downloads.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "Recommended",
+          badge: "V2 · Recommended",
           format: "APK",
-          size: "11.4 MB",
+          size: "11.5 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v1.0/HmxTube-v1.0-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v2.0/HmxTube-v2.0-Android.apk",
           notes:
-            "Version 1.0 for Android 7.0+. Installs cleanly over previous versions while keeping your library intact.",
+            "Version 2.0 (Build 10192) for Android 7.0+. Overhauled viral-first Shorts & video taste algorithm plus real-time cross-device Gmail sync for watch history, likes, Shorts, and following. Installs cleanly over V1.",
         },
         {
           id: "windows",
@@ -275,10 +275,10 @@ window.HMX_CATALOG = {
               "Both crash reports and usage statistics default to Off in Settings > Data — no silent analytics required.",
           },
           {
-            label: "Optional Google backup",
-            value: "Zero forced login",
+            label: "Real-time Google sync",
+            value: "Cross-device optional",
             detail:
-              "Use HmxTube completely anonymously, or optionally sign in on Android to back up only your own Watch History, Likes, Following, and Watch Later.",
+              "Use HmxTube anonymously, or sign in with your Gmail on Android to sync Watch History, Liked Videos, Shorts History, Liked Shorts, Following, and Watch Later seamlessly across devices.",
           },
           {
             label: "Local-first downloads",
