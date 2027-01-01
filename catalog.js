@@ -23,7 +23,7 @@ window.HMX_CATALOG = {
       featured: true,
       icon: "./assets/hmx-tube.png",
       version: "4.0",
-      build: "10201",
+      build: "10202",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
@@ -39,7 +39,7 @@ window.HMX_CATALOG = {
           requirement: "Android 7.0 or newer",
           url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.0/HmxTube-v4.0-Android.apk",
           notes:
-            "Version 4.0 (Build 10201) for Android 7.0+. Fixes normal-video playback crash (WebView renderer protection + clean idle Shorts release), fixes 2026 Shorts view/like parsing & 95% taste-weighted Shorts algorithm, strict zero-Shorts Home feed, 97% viral + 3% hyper-relevant quality Shorts quota, 10-skip 54-topic Taste Calibration Poll (first 100 Reels with 50-Reel cooldown), zero-repeat watched/liked Shorts filter, infinite search results, and 1-tap in-app OTA auto-installer.",
+            "Version 4.0 (Build 10202) for Android 7.0+. Eliminates intermittent Home-tab Retry/reload screens when returning from Search or Shorts (instant cached Home bridge + seamless personalized swap + automatic fallback & silent retry), fixes normal-video playback stability, 95% taste-weighted Shorts algorithm with 2026 view/like parsing, 97% viral + 3% hyper-relevant quality Shorts quota, 10-skip 54-topic Taste Calibration Poll, strict zero-Shorts Home feed, infinite search, and 1-tap in-app OTA auto-installer.",
         },
         {
           id: "windows",
