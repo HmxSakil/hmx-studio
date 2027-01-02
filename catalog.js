@@ -22,24 +22,24 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "5.0",
-      build: "10204",
+      version: "1.0",
+      build: "10206",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V5 with YouTube-style creator profile cards in Search, Subscriptions-style Follow creator filtering, permanent Gmail-synced Watch & Shorts history, direct external YouTube video & channel deep links, country-aligned adaptive recommendations, renewed Shorts & app icons, and a premium Liquid Glass download experience.",
+        "An independent, ad-free YouTube client crafted for Android — featuring full Galaxy S25 / 16KB Android 15+ compatibility, smooth slow-network Shorts streaming, clean transparent Shorts controls, redesigned OLED opening intro, floating Dynamic-Island download capsule, kinetic Like & Dislike animations, direct website update check, Search creator profile cards, and permanent Gmail-synced history.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "v5.0 · Build 10204",
+          badge: "Latest",
           format: "APK",
-          size: "11.5 MB",
+          size: "16.3 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v5.0/HmxTube-v5.0-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v1.0/HmxTube-v1.0-Android.apk",
           notes:
-            "Version 5.0 (Build 10204) for Android 7.0+. Adds YouTube-style Creator Profile cards in Search, Subscriptions-style Follow strip filtering, buttery horizontal Library History scrolling, permanent Watch & Shorts History cloud sync with Gmail, bulletproof channel loading, direct YouTube video/Shorts/channel link playback, dynamic country-aligned recommendations, renewed premium Shorts & vector icons, and an upgraded Liquid Glass download sheet.",
+            "Latest Android release (16.3 MB) for Android 7.0+ including Galaxy S25 & Android 15/16 16KB devices. Includes uncompressed 16KB-aligned native libraries, smooth slow-internet Shorts playback, clean transparent Like/Comment/Share buttons, navigation-safe insets, redesigned OLED opening animation, floating download capsule, kinetic Like/Dislike animations, and low-end device optimizations.",
         },
         {
           id: "windows",
@@ -50,7 +50,7 @@ window.HMX_CATALOG = {
           requirement: "Windows 10 or 11",
           url: "https://github.com/HmxSakil/hmx-studio/releases/download/v1.0/HmxTube-v1.0-Windows.exe",
           notes:
-            "Version 1.0 for Windows 10 and 11 with ad-free playback, voice search, and direct downloads.",
+            "Windows 10 and 11 desktop app with ad-free playback, voice search, and direct downloads.",
         },
       ],
       heroClips: [
