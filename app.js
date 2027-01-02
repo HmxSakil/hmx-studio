@@ -169,8 +169,6 @@
         '" width="22" height="22" alt="">' +
         "<span>" +
         escapeHtml(app.name) +
-        '</span><span class="dock-pill-meta">v' +
-        escapeHtml(app.version) +
         "</span>" +
         (active ? '<span class="dock-pill-new" aria-hidden="true"></span>' : "") +
         "</a>"
@@ -195,7 +193,10 @@
     }
     els.heroIcon.src = app.icon;
     els.heroAppName.textContent = app.name;
-    els.heroMeta.textContent = "v" + app.version;
+    if (els.heroMeta) {
+      els.heroMeta.textContent = "";
+      els.heroMeta.hidden = true;
+    }
     els.heroTitle.textContent = app.headline;
     els.heroPitch.textContent = app.pitch;
     els.heroPrimaryLabel.textContent = "Download";
@@ -341,8 +342,7 @@
         escapeHtml(app.name) +
         '</h3><div class="store-app-meta">' +
         escapeHtml(app.category || "App") +
-        " · Free · Zero Ads · v" +
-        escapeHtml(app.version) +
+        " · Free · Zero Ads" +
         "</div></div></div>" +
         (active
           ? '<button type="button" class="btn-pill btn-pill-primary btn-pill-sm" data-open="download">Download</button>'
@@ -538,21 +538,25 @@
     const app = state.app;
     els.ctaIcon.src = app.icon;
     els.ctaHeading.textContent = "Get " + app.name;
-    els.ctaRelease.textContent = "Version " + app.version + " · 100% Safe & Ad-Free · " + app.updated;
+    els.ctaRelease.textContent = "100% Safe & Ad-Free · " + app.updated;
     els.ctaActions.innerHTML = app.platforms
-      .map(
-        (p, idx) =>
-          '<button type="button" class="btn-pill ' +
+      .map((p, idx) => {
+        const href = safeUrl(p.url);
+        return (
+          '<a class="btn-pill ' +
           (idx === 0 ? "btn-pill-primary" : "btn-pill-glass") +
-          '" data-open="download">' +
+          '" href="' +
+          escapeHtml(href || "#") +
+          '" download>' +
           '<span class="ico">' +
           iconSvg("download") +
           "</span><span>" +
           escapeHtml(p.name) +
           " (" +
           escapeHtml(p.size) +
-          ")</span></button>"
-      )
+          ")</span></a>"
+        );
+      })
       .join("");
     els.footerNote.textContent = CATALOG.brand.footerNote;
   }
@@ -586,8 +590,6 @@
           '">' +
           '<div><div class="dl-title">' +
           escapeHtml(p.name) +
-          " · " +
-          escapeHtml(p.badge) +
           '</div><div class="dl-meta">' +
           escapeHtml(p.format) +
           " · " +
@@ -605,11 +607,30 @@
       .join("");
 
     openModal(
-      "Download " + app.name + " v" + app.version,
+      "Download " + app.name,
       '<div class="dl-stack">' +
         rows +
         '<p class="dl-note">100% safe and ad-free. Choose Android or Windows above to download.</p></div>'
     );
+  }
+
+  function triggerDirectDownload(platformId) {
+    const app = state.app;
+    const target =
+      (platformId && app.platforms.find((p) => p.id === platformId)) ||
+      app.platforms[0];
+    const href = target && safeUrl(target.url);
+    if (!href) {
+      openDownloadModal();
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = href;
+    a.setAttribute("download", "");
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   function renderLauncherItems() {
@@ -642,8 +663,6 @@
           escapeHtml(app.category || "App") +
           " · " +
           escapeHtml(app.status) +
-          " · v" +
-          escapeHtml(app.version) +
           "</div></div></div>" +
           (active
             ? '<span class="dl-pending">Viewing</span>'
@@ -851,7 +870,7 @@
         els.mobileMenu.hidden = true;
         els.menuToggle.setAttribute("aria-expanded", "false");
       }
-      if (kind === "download") openDownloadModal();
+      if (kind === "download") triggerDirectDownload();
       else if (kind === "apps") openAppsModal();
       else if (kind === "lightbox") openLightbox(Number(opener.getAttribute("data-index") || 0));
       return;
@@ -971,8 +990,7 @@
               escapeHtml(a.name) +
               '</span><span class="hs-item-sub">' +
               escapeHtml(a.category || "App") +
-              " · v" +
-              escapeHtml(a.version) +
+              " · Free & Ad-Free" +
               "</span></span></span>" +
               '<span class="mono-meta">Open</span></a>'
           )
