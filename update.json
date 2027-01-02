@@ -1,9 +1,9 @@
 {
-  "versionCode": 10203,
-  "versionName": "4.1",
-  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v4.1/HmxTube-v4.1-Android.apk",
-  "sha256": "3a3a1a353c4ba9f521f03f6220cec3f035b1d585f7066429bf82c1dfed0afe53",
-  "sizeBytes": 12062954,
+  "versionCode": 10204,
+  "versionName": "5.0",
+  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v5.0/HmxTube-v5.0-Android.apk",
+  "sha256": "839bc842cb21faa1b4d34c29d7f40026266b72307652bc5a81c456813e77e48d",
+  "sizeBytes": 12067050,
   "websiteUrl": "https://hmxsakil.github.io/hmx-studio/",
-  "notes": "HmxTube v4.1 (Build 10203): Unified adaptive recommendation engine across Home, Shorts, Up Next & Search (multi-timescale learning, cross-format taste, 70/20/10 diversity, Discover related topics, on-device SQLite profile) + instant Shorts tab opening on mid/low-end Android devices."
+  "notes": "HmxTube V5 (Build 10204): Creator profile cards in Search (like YouTube), YouTube Subscriptions-style Follow creator filter bar, smooth horizontal Library History scroll, permanent Watch & Shorts History Gmail cloud sync, bulletproof channel profile loading, direct external YouTube video/Shorts/channel link playback, dynamic country-aligned recommendations, renewed premium vector & Shorts icons, and a Liquid Glass download sheet with animated progress ring."
 }
