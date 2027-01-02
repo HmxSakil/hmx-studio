@@ -22,24 +22,24 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "4.1",
-      build: "10203",
+      version: "5.0",
+      build: "10204",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V4's unified adaptive recommendation engine across Home, Shorts, Up Next & Search, instant-open Shorts on all Android phones, 70/20/10 diversity ranking, 1-tap in-app OTA updater, and real-time cross-device Gmail sync.",
+        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V5 with YouTube-style creator profile cards in Search, Subscriptions-style Follow creator filtering, permanent Gmail-synced Watch & Shorts history, direct external YouTube video & channel deep links, country-aligned adaptive recommendations, renewed Shorts & app icons, and a premium Liquid Glass download experience.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "v4.1 · Build 10203",
+          badge: "v5.0 · Build 10204",
           format: "APK",
           size: "11.5 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.1/HmxTube-v4.1-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v5.0/HmxTube-v5.0-Android.apk",
           notes:
-            "Version 4.1 (Build 10203) for Android 7.0+. Introduces HmxTube's Unified Adaptive Recommendation Engine (Home, Shorts, Watch Up Next & Search with cross-format learning, time-decay profiling, Discover-style related topics, 70/20/10 diversity, and on-device SQLite storage) plus instant Shorts tab loading on mid/low-end Android devices.",
+            "Version 5.0 (Build 10204) for Android 7.0+. Adds YouTube-style Creator Profile cards in Search, Subscriptions-style Follow strip filtering, buttery horizontal Library History scrolling, permanent Watch & Shorts History cloud sync with Gmail, bulletproof channel loading, direct YouTube video/Shorts/channel link playback, dynamic country-aligned recommendations, renewed premium Shorts & vector icons, and an upgraded Liquid Glass download sheet.",
         },
         {
           id: "windows",
