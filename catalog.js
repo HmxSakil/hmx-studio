@@ -22,7 +22,7 @@ window.HMX_CATALOG = {
       badge: "Flagship",
       featured: true,
       icon: "./assets/hmx-tube.png",
-      version: "4.0",
+      version: "4.1",
       build: "10203",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
@@ -33,13 +33,13 @@ window.HMX_CATALOG = {
         {
           id: "android",
           name: "Android",
-          badge: "V4 · Build 10203",
+          badge: "v4.1 · Build 10203",
           format: "APK",
           size: "11.5 MB",
           requirement: "Android 7.0 or newer",
           url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.1/HmxTube-v4.1-Android.apk",
           notes:
-            "Version 4.0 (Build 10203) for Android 7.0+. Introduces HmxTube's Unified Adaptive Recommendation Engine (Home, Shorts, Watch Up Next & Search with cross-format learning, time-decay profiling, Discover-style related topics, 70/20/10 diversity, and on-device SQLite storage) plus instant Shorts tab loading on mid/low-end Android devices.",
+            "Version 4.1 (Build 10203) for Android 7.0+. Introduces HmxTube's Unified Adaptive Recommendation Engine (Home, Shorts, Watch Up Next & Search with cross-format learning, time-decay profiling, Discover-style related topics, 70/20/10 diversity, and on-device SQLite storage) plus instant Shorts tab loading on mid/low-end Android devices.",
         },
         {
           id: "windows",
