@@ -1,9 +1,9 @@
 {
-  "versionCode": 10202,
+  "versionCode": 10203,
   "versionName": "4.0",
-  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v4.0/HmxTube-v4.0-Android.apk",
-  "sha256": "295ea0b7942b9b7f9b68782f858b9ddf994108b632d649a51f7b328d2f68069b",
-  "sizeBytes": 12030186,
+  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v4.1/HmxTube-v4.1-Android.apk",
+  "sha256": "3a3a1a353c4ba9f521f03f6220cec3f035b1d585f7066429bf82c1dfed0afe53",
+  "sizeBytes": 12062954,
   "websiteUrl": "https://hmxsakil.github.io/hmx-studio/",
-  "notes": "HmxTube V4 (Build 10202): Eliminates intermittent Home-tab Retry screens when returning from Search or Shorts (instant cached Home bridge, seamless personalized swap, full discover->home->trending fallback chain, and automatic silent Home retry)."
+  "notes": "HmxTube V4 (Build 10203): Unified adaptive recommendation engine across Home, Shorts, Up Next & Search (multi-timescale learning, cross-format taste, 70/20/10 diversity, Discover related topics, on-device SQLite profile) + instant Shorts tab opening on mid/low-end Android devices."
 }
