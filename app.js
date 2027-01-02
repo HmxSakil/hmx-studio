@@ -47,7 +47,7 @@
   function isConstrainedNetwork() {
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (!conn) return false;
-    return Boolean(conn.saveData) || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g";
+    return Boolean(conn.saveData) || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g" || conn.effectiveType === "3g";
   }
 
   const state = {
@@ -1004,12 +1004,16 @@
       }
     };
     const scheduleArm = () => {
+      if (isConstrainedNetwork()) return;
       if ("requestIdleCallback" in window) {
-        window.requestIdleCallback(armHero, { timeout: 900 });
+        window.requestIdleCallback(() => setTimeout(armHero, 900), { timeout: 1800 });
       } else {
-        setTimeout(armHero, 450);
+        setTimeout(armHero, 1200);
       }
     };
+    if (els.heroStage) {
+      els.heroStage.addEventListener("pointerdown", armHero, { once: true, passive: true });
+    }
     if (document.readyState === "complete") scheduleArm();
     else window.addEventListener("load", scheduleArm, { once: true });
 
@@ -1050,20 +1054,22 @@
     }
   }
 
-  /* Init */
+  /* Init — prioritize above-the-fold Hero paint on frame 1, hydrate below-the-fold on next frame */
   hydrateIcons(document);
   renderDock();
   renderHero();
   renderStore();
-  renderCapabilities();
-  renderWalkthrough();
-  renderGallery();
-  renderPrivacy();
-  renderFaq();
-  renderCta();
   applyMotionState();
-  initLazyVideos();
-  initPhone3D();
-  initMotionPolish();
   initHeaderSearch();
+  requestAnimationFrame(() => {
+    renderCapabilities();
+    renderWalkthrough();
+    renderGallery();
+    renderPrivacy();
+    renderFaq();
+    renderCta();
+    initLazyVideos();
+    initPhone3D();
+    initMotionPolish();
+  });
 })();
