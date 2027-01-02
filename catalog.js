@@ -23,23 +23,23 @@ window.HMX_CATALOG = {
       featured: true,
       icon: "./assets/hmx-tube.png",
       version: "4.0",
-      build: "10202",
+      build: "10203",
       updated: "Android 7.0+ · Windows 10/11",
       headline: "Watch without interruptions.",
       pitch:
-        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V4's personalized Home & Shorts AI engine, 54-topic taste tuner, strict zero-Shorts Home feed, infinite search, zero-repeat watched/liked Shorts protection, 1-tap in-app OTA updater, and real-time cross-device Gmail sync.",
+        "An independent, ad-free YouTube client crafted for Android — now featuring HmxTube V4's unified adaptive recommendation engine across Home, Shorts, Up Next & Search, instant-open Shorts on all Android phones, 70/20/10 diversity ranking, 1-tap in-app OTA updater, and real-time cross-device Gmail sync.",
       primaryPlatform: "Android",
       platforms: [
         {
           id: "android",
           name: "Android",
-          badge: "V4 · Recommended",
+          badge: "V4 · Build 10203",
           format: "APK",
           size: "11.5 MB",
           requirement: "Android 7.0 or newer",
-          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.0/HmxTube-v4.0-Android.apk",
+          url: "https://github.com/HmxSakil/hmx-studio/releases/download/v4.1/HmxTube-v4.1-Android.apk",
           notes:
-            "Version 4.0 (Build 10202) for Android 7.0+. Eliminates intermittent Home-tab Retry/reload screens when returning from Search or Shorts (instant cached Home bridge + seamless personalized swap + automatic fallback & silent retry), fixes normal-video playback stability, 95% taste-weighted Shorts algorithm with 2026 view/like parsing, 97% viral + 3% hyper-relevant quality Shorts quota, 10-skip 54-topic Taste Calibration Poll, strict zero-Shorts Home feed, infinite search, and 1-tap in-app OTA auto-installer.",
+            "Version 4.0 (Build 10203) for Android 7.0+. Introduces HmxTube's Unified Adaptive Recommendation Engine (Home, Shorts, Watch Up Next & Search with cross-format learning, time-decay profiling, Discover-style related topics, 70/20/10 diversity, and on-device SQLite storage) plus instant Shorts tab loading on mid/low-end Android devices.",
         },
         {
           id: "windows",
