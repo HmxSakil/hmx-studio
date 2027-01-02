@@ -1,9 +1,9 @@
 {
-  "versionCode": 10204,
-  "versionName": "5.0",
-  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v5.0/HmxTube-v5.0-Android.apk",
-  "sha256": "839bc842cb21faa1b4d34c29d7f40026266b72307652bc5a81c456813e77e48d",
-  "sizeBytes": 12067050,
-  "websiteUrl": "https://hmxsakil.github.io/hmx-studio/",
-  "notes": "HmxTube V5 (Build 10204): Creator profile cards in Search (like YouTube), YouTube Subscriptions-style Follow creator filter bar, smooth horizontal Library History scroll, permanent Watch & Shorts History Gmail cloud sync, bulletproof channel profile loading, direct external YouTube video/Shorts/channel link playback, dynamic country-aligned recommendations, renewed premium vector & Shorts icons, and a Liquid Glass download sheet with animated progress ring."
+  "versionCode": 10206,
+  "versionName": "1.0",
+  "apkUrl": "https://github.com/HmxSakil/hmx-studio/releases/download/v1.0/HmxTube-v1.0-Android.apk",
+  "sha256": "5f0fabb111ba287eff50301428b2cf6fd4f57aa87a28127fa41d13e50aecbb68",
+  "sizeBytes": 17092842,
+  "websiteUrl": "https://hmx-studio.pages.dev/",
+  "notes": "HmxTube v1.0 (Build 10206 · 16.3 MB) — What's Fixed & Improved:\n• Galaxy S25 & Android 15+ Install Fix: True 16KB page-aligned uncompressed native libraries (extractNativeLibs=false), API 35 SDK alignment, and full v1+v2+v3 APK signing.\n• Shorts Buffering & Slow-Internet Fix: Fixed audio playing ahead of delayed video frames, removed premature mid-buffer reloads, added smooth adaptive quality step-down and bandwidth-aware preloading.\n• Clean Shorts UI & Safe Insets: Removed black circles behind Shorts icons, removed Download from Shorts (keeping only Like, Comment & Share), and raised the Shorts logo & controls above the back/navigation bar.\n• New Floating Download Animation: Dynamic-Island style floating glass capsule with animated glow ring, liquid progress bar, and swipe-up dismiss.\n• Upgraded Like & Dislike Animations: Radial sparkle bursts, glow rings, spring pop for Like, and tactile shake for Dislike.\n• Redesigned OLED Opening Animation, Low-End Optimization & Direct Website Update Button in Settings."
 }
