@@ -8,11 +8,15 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g"));
+  const isSmallScreen = window.innerWidth < 800;
+
   let width = 0;
   let height = 0;
   let dpr = 1;
   let rafId = 0;
-  let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let paused = saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let inView = true;
   let pointerX = 0;
   let pointerY = 0;
@@ -21,7 +25,8 @@
   let time = 0;
   let accentRGB = "225, 38, 57";
 
-  const particles = Array.from({ length: 42 }, (_, i) => ({
+  const particleCount = isSmallScreen ? 18 : 34;
+  const particles = Array.from({ length: particleCount }, (_, i) => ({
     x: (Math.sin(i * 12.9898) * 43758.5453) % 1,
     y: (Math.sin(i * 78.233) * 43758.5453) % 1,
     z: 0.25 + ((i * 37) % 100) / 130,
@@ -49,7 +54,7 @@
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
     const isMobile = window.innerWidth < 800;
-    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75);
+    dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.0 : 1.5);
     width = Math.max(1, Math.floor(rect.width));
     height = Math.max(1, Math.floor(rect.height));
     canvas.width = Math.floor(width * dpr);
@@ -140,6 +145,10 @@
 
   let lastTs = 0;
   function drawFrame(ts) {
+    if (isSmallScreen && lastTs && ts - lastTs < 32) {
+      if (!paused && inView && !document.hidden) rafId = requestAnimationFrame(drawFrame);
+      return;
+    }
     const dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
     lastTs = ts;
     if (!paused) time += dt;
@@ -213,6 +222,13 @@
     },
   };
 
-  resize();
-  start();
+  function bootScene() {
+    resize();
+    start();
+  }
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(bootScene, { timeout: 400 });
+  } else {
+    setTimeout(bootScene, 180);
+  }
 })();
